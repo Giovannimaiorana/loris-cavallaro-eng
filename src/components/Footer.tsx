@@ -131,7 +131,7 @@ function FooterComp() {
               {email}
             </a>
             {process.env.NEXT_PUBLIC_COMPANY_PEC && (
-              <p className="py-1.5 text-sm text-bone/50">
+              <p className="break-all py-1.5 text-sm text-bone/50">
                 PEC: {process.env.NEXT_PUBLIC_COMPANY_PEC}
               </p>
             )}
