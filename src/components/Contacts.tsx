@@ -246,14 +246,17 @@ function Appointment() {
               <option className="bg-ink" value="">
                 {t('form.projectTypes.placeholder')}
               </option>
-              <option className="bg-ink" value="solar">
-                {t('form.projectTypes.solar')}
-              </option>
               <option className="bg-ink" value="prefab">
                 {t('form.projectTypes.prefab')}
               </option>
+              <option className="bg-ink" value="permits">
+                {t('form.projectTypes.permits')}
+              </option>
               <option className="bg-ink" value="renovation">
                 {t('form.projectTypes.renovation')}
+              </option>
+              <option className="bg-ink" value="solar">
+                {t('form.projectTypes.solar')}
               </option>
               <option className="bg-ink" value="residential">
                 {t('form.projectTypes.residential')}
@@ -266,9 +269,6 @@ function Appointment() {
               </option>
               <option className="bg-ink" value="energy">
                 {t('form.projectTypes.energy')}
-              </option>
-              <option className="bg-ink" value="permits">
-                {t('form.projectTypes.permits')}
               </option>
               <option className="bg-ink" value="consulting">
                 {t('form.projectTypes.consulting')}

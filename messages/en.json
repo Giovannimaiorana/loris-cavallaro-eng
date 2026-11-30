@@ -116,7 +116,7 @@
     "english": "English"
   },
   "footer": {
-    "companyDescription": "Engineering firm and contractor in Messina. We design and build solar systems, prefab homes and renovations, and handle technical permits.",
+    "companyDescription": "Engineering firm and contractor in Messina. We build prefab homes, handle technical permits, carry out turnkey renovations and install solar systems.",
     "navigation": {
       "title": "Navigation"
     },
@@ -140,7 +140,7 @@
       "cookieSettings": "Cookie settings"
     },
     "lines": {
-      "title": "Turnkey lines"
+      "title": "What we do"
     },
     "backToTop": "Back to top",
     "partner": "Edilnet.it partner"
@@ -164,7 +164,7 @@
         "commercial": "Commercial design",
         "structural": "Structural calculations",
         "energy": "Energy certificates and efficiency",
-        "permits": "Building permits",
+        "permits": "Technical permits (APE, CILA, SCIA, DOCFA)",
         "consulting": "Technical consulting"
       },
       "gdprConsent": "Privacy consent",
@@ -479,7 +479,8 @@
       "title": "Do you have a project in mind?",
       "description": "Tell us what you want to do: we will tell you how to proceed and what it costs.",
       "button": "Request a quote"
-    }
+    },
+    "linesDescription": "Our three turnkey lines and technical permits, with starting prices."
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -629,8 +630,8 @@
     },
     "pages": {
       "home": {
-        "title": "Cavallaro Engineering & Construction | Turnkey solar, prefabricated homes and renovations in Sicily",
-        "description": "Engineering and construction studio in Messina, Sicily: turnkey solar systems, prefabricated homes and renovations across Sicily and Italy. One point of contact, transparent prices, free quote."
+        "title": "Cavallaro Engineering & Construction | Prefab homes, technical permits, renovations and solar in Sicily",
+        "description": "Engineering and construction studio in Messina, Sicily: prefabricated homes, technical permits, turnkey renovations and solar systems across Sicily and Italy. One point of contact, transparent prices, free quote."
       },
       "about": {
         "title": "About | Eng. Loris Cavallaro, civil and environmental engineer in Messina",
@@ -638,7 +639,7 @@
       },
       "services": {
         "title": "Engineering and construction services in Messina and Sicily | Cavallaro",
-        "description": "Turnkey solar, prefabricated homes and renovations, plus structural design, works management, building permits and energy certificates. Messina, Sicily and all of Italy."
+        "description": "Prefabricated homes, technical permits (APE, CILA, SCIA), turnkey renovations and solar, plus structural design, works management and energy certificates. Messina, Sicily and all of Italy."
       },
       "projects": {
         "title": "Projects | Villas, residences and solar systems | Cavallaro",
@@ -650,7 +651,7 @@
       },
       "contact": {
         "title": "Contact and free quote | Cavallaro Engineering & Construction, Messina",
-        "description": "Request a free quote for a solar system, a prefabricated home or a renovation. Email, phone and contact form; we work across Sicily and Italy."
+        "description": "Request a free quote for a prefabricated home, a technical permit, a renovation or a solar system. Email, phone and contact form; we work across Sicily and Italy."
       },
       "privacy": {
         "title": "Privacy policy | Cavallaro Engineering & Construction",

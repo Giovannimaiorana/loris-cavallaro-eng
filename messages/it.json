@@ -116,7 +116,7 @@
     "english": "English"
   },
   "footer": {
-    "companyDescription": "Studio di ingegneria e impresa a Messina. Progettiamo e realizziamo impianti fotovoltaici, case prefabbricate e ristrutturazioni, e seguiamo le pratiche tecniche.",
+    "companyDescription": "Studio di ingegneria e impresa a Messina. Realizziamo case prefabbricate, seguiamo le pratiche tecniche, facciamo ristrutturazioni chiavi in mano e installiamo impianti fotovoltaici.",
     "navigation": {
       "title": "Navigazione"
     },
@@ -140,7 +140,7 @@
       "cookieSettings": "Impostazioni cookie"
     },
     "lines": {
-      "title": "Linee chiavi in mano"
+      "title": "Cosa facciamo"
     },
     "backToTop": "Torna su",
     "partner": "Partner Edilnet.it"
@@ -164,7 +164,7 @@
         "commercial": "Progettazione commerciale",
         "structural": "Calcoli strutturali",
         "energy": "APE ed efficienza energetica",
-        "permits": "Pratiche edilizie",
+        "permits": "Pratiche tecniche (APE, CILA, SCIA, DOCFA)",
         "consulting": "Consulenza tecnica"
       },
       "gdprConsent": "Consenso privacy",
@@ -479,7 +479,8 @@
       "title": "Hai un progetto in mente?",
       "description": "Raccontaci cosa vuoi fare: ti diciamo come procedere e quanto costa.",
       "button": "Richiedi un preventivo"
-    }
+    },
+    "linesDescription": "Le tre linee chiavi in mano e le pratiche tecniche, con i prezzi di partenza."
   },
   "faq": {
     "title": "Domande frequenti",
@@ -629,8 +630,8 @@
     },
     "pages": {
       "home": {
-        "title": "Cavallaro Ingegneria e Costruzioni | Fotovoltaico, case prefabbricate e ristrutturazioni chiavi in mano a Messina",
-        "description": "Studio di ingegneria e impresa a Messina: impianti fotovoltaici, case prefabbricate e ristrutturazioni chiavi in mano in Sicilia e in tutta Italia. Un unico referente, prezzi trasparenti, preventivo gratuito."
+        "title": "Cavallaro Ingegneria e Costruzioni | Case prefabbricate, pratiche tecniche, ristrutturazioni e fotovoltaico a Messina",
+        "description": "Studio di ingegneria e impresa a Messina: case prefabbricate, pratiche tecniche, ristrutturazioni chiavi in mano e impianti fotovoltaici in Sicilia e in tutta Italia. Un unico referente, prezzi trasparenti, preventivo gratuito."
       },
       "about": {
         "title": "Chi siamo | Ing. Loris Cavallaro, ingegnere civile e ambientale a Messina",
@@ -638,7 +639,7 @@
       },
       "services": {
         "title": "Servizi di ingegneria e costruzioni a Messina e in Sicilia | Cavallaro",
-        "description": "Fotovoltaico, case prefabbricate e ristrutturazioni chiavi in mano, più progettazione strutturale, direzione lavori, pratiche edilizie, APE e Legge 10. Messina, Sicilia e tutta Italia."
+        "description": "Case prefabbricate, pratiche tecniche (APE, CILA, SCIA), ristrutturazioni e fotovoltaico chiavi in mano, più progettazione strutturale, direzione lavori e Legge 10. Messina, Sicilia e tutta Italia."
       },
       "projects": {
         "title": "Progetti realizzati | Ville, residenze e impianti fotovoltaici | Cavallaro",
@@ -650,7 +651,7 @@
       },
       "contact": {
         "title": "Contatti e preventivo gratuito | Cavallaro Ingegneria e Costruzioni, Messina",
-        "description": "Richiedi un preventivo gratuito per fotovoltaico, casa prefabbricata o ristrutturazione. Email, telefono e modulo di contatto: rispondiamo in tutta la Sicilia e in Italia."
+        "description": "Richiedi un preventivo gratuito per una casa prefabbricata, una pratica tecnica, una ristrutturazione o un impianto fotovoltaico. Email, telefono e modulo di contatto: rispondiamo in tutta la Sicilia e in Italia."
       },
       "privacy": {
         "title": "Privacy policy | Cavallaro Ingegneria e Costruzioni",

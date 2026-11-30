@@ -1,4 +1,5 @@
-// The three commercial lines. Texts live in messages/*.json under `lines.<key>`;
+// The three commercial lines, in the order Loris wants them shown
+// (prefab first, solar last). Texts live in messages/*.json under `lines.<key>`;
 // everything here is language-independent (images, prices, colours, ordering).
 
 export type LineKey = 'solar' | 'prefab' | 'renovation';
@@ -32,26 +33,9 @@ export type CommercialLine = {
 // marked as placeholders there, so double-check them before going live.
 export const commercialLines: CommercialLine[] = [
   {
-    key: 'solar',
-    slug: 'fotovoltaico',
-    number: '01',
-    accent: '#c8643c',
-    onAccent: '#0e0d0c',
-    accentText: 'text-terracotta',
-    accentBg: 'bg-terracotta',
-    cover: '/images/lines/solar-hero.jpg',
-    gallery: [
-      '/images/lines/solar-render-roof.jpg',
-      '/images/lines/solar-render-ev.jpg',
-      '/images/lines/solar-pergola.jpg',
-    ],
-    solutionCount: 6,
-    tiers: [{ key: 'from', price: 3999, highlighted: true }],
-  },
-  {
     key: 'prefab',
     slug: 'case-prefabbricate',
-    number: '02',
+    number: '01',
     accent: '#d8b49a',
     onAccent: '#0e0d0c',
     accentText: 'text-plaster',
@@ -72,7 +56,7 @@ export const commercialLines: CommercialLine[] = [
   {
     key: 'renovation',
     slug: 'ristrutturazioni',
-    number: '03',
+    number: '02',
     accent: '#b4452b',
     onAccent: '#eee9e0',
     accentText: 'text-brick',
@@ -89,6 +73,23 @@ export const commercialLines: CommercialLine[] = [
       { key: 'economy', price: 450, unit: 'sqm' },
       { key: 'luxury', price: 1350, unit: 'sqm', highlighted: true },
     ],
+  },
+  {
+    key: 'solar',
+    slug: 'fotovoltaico',
+    number: '03',
+    accent: '#c8643c',
+    onAccent: '#0e0d0c',
+    accentText: 'text-terracotta',
+    accentBg: 'bg-terracotta',
+    cover: '/images/lines/solar-hero.jpg',
+    gallery: [
+      '/images/lines/solar-render-roof.jpg',
+      '/images/lines/solar-render-ev.jpg',
+      '/images/lines/solar-pergola.jpg',
+    ],
+    solutionCount: 6,
+    tiers: [{ key: 'from', price: 3999, highlighted: true }],
   },
 ];
 

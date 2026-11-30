@@ -28,16 +28,21 @@ export default function StructuredData() {
           ...commercialLines.map((line) => tLines(`${line.key}.title`)),
           ...(t.raw('knowsAbout') as string[]),
         ],
-        services: [
-          ...commercialLines.map((line) => ({
+        // Same order as the site: first line, practices, then the rest
+        services: commercialLines.flatMap((line, index) => [
+          {
             name: tLines(`${line.key}.title`),
             url: localizedUrl(locale, `/${line.slug}`),
-          })),
-          {
-            name: tPractices('title'),
-            url: localizedUrl(locale, `/${PRACTICES_SLUG}`),
           },
-        ],
+          ...(index === 0
+            ? [
+                {
+                  name: tPractices('title'),
+                  url: localizedUrl(locale, `/${PRACTICES_SLUG}`),
+                },
+              ]
+            : []),
+        ]),
       })}
     />
   );

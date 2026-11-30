@@ -2,6 +2,7 @@
 
 import { ArrowUp, ArrowUpRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Fragment } from 'react';
 
 import { commercialLines } from '@/data/lines';
 import { PRACTICES_SLUG } from '@/data/practices';
@@ -99,26 +100,27 @@ function FooterComp() {
           {/* Turnkey lines */}
           <div>
             <p className={columnTitle}>{t('lines.title')}</p>
-            {commercialLines.map((line) => (
-              <LocalizedLink
-                key={line.key}
-                href={`/${line.slug}`}
-                className={linkClass}
-              >
-                <span
-                  className={`inline-block size-1.5 shrink-0 translate-y-[-2px] rounded-full ${line.accentBg}`}
-                />
-                {tLines(`${line.key}.title`)}
-              </LocalizedLink>
+            {/* Practices go second, between the first line and the rest */}
+            {commercialLines.map((line, index) => (
+              <Fragment key={line.key}>
+                <LocalizedLink href={`/${line.slug}`} className={linkClass}>
+                  <span
+                    className={`inline-block size-1.5 shrink-0 translate-y-[-2px] rounded-full ${line.accentBg}`}
+                  />
+                  {tLines(`${line.key}.title`)}
+                </LocalizedLink>
+                {index === 0 && (
+                  <LocalizedLink
+                    href={`/${PRACTICES_SLUG}`}
+                    className={linkClass}
+                  >
+                    <span className="inline-block size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-bone/40" />
+                    {tPractices('eyebrow')}
+                  </LocalizedLink>
+                )}
+              </Fragment>
             ))}
-            <LocalizedLink
-              href={`/${PRACTICES_SLUG}`}
-              className={`${linkClass} mt-3`}
-            >
-              <span className="inline-block size-1.5 shrink-0 translate-y-[-2px] rounded-full bg-bone/40" />
-              {tPractices('eyebrow')}
-            </LocalizedLink>
-            <LocalizedLink href="/services" className={linkClass}>
+            <LocalizedLink href="/services" className={`${linkClass} mt-3`}>
               <ArrowUpRight className="size-3.5 shrink-0 text-bone/35 transition-all group-hover:rotate-45 group-hover:text-brick" />
               {t('services.title')}
             </LocalizedLink>

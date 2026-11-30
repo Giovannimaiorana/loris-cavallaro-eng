@@ -2,6 +2,8 @@ import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 
+import messages from '../../../../messages/it.json';
+
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
@@ -17,6 +19,10 @@ const escapeHtml = (value: unknown) =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
+// The form sends a key ("solar"); Loris reads the Italian label
+const projectTypeLabels: Record<string, string> =
+  messages.contact.form.projectTypes;
+
 const fail = (status: number, error: string) =>
   NextResponse.json({ error }, { status });
 
@@ -31,7 +37,8 @@ export async function POST(request: NextRequest) {
   const name = String(body.name ?? '').trim();
   const email = String(body.email ?? '').trim();
   const phone = String(body.phone ?? '').trim();
-  const projectType = String(body.projectType ?? '').trim();
+  const projectTypeKey = String(body.projectType ?? '').trim();
+  const projectType = projectTypeLabels[projectTypeKey] ?? projectTypeKey;
   const message = String(body.message ?? '').trim();
 
   if (!name || !email || !message) {

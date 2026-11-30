@@ -14,7 +14,7 @@ import {
 } from '@/components/page/PageParts';
 import PracticesPriceList from '@/components/page/PracticesPriceList';
 import { commercialLines, formatPrice, lowestTier } from '@/data/lines';
-import { PRACTICES_SLUG } from '@/data/practices';
+import { practices, PRACTICES_SLUG } from '@/data/practices';
 import { Link as LocalizedLink } from '@/i18n/navigation';
 import { metadataFor } from '@/utils/pageMetadata';
 
@@ -33,6 +33,66 @@ const detailedServices = [
 ] as const;
 
 export const generateMetadata = metadataFor('services', '/services');
+
+const lowestPracticePrice = Math.min(...practices.map((item) => item.price));
+
+// Same shape as a line card, but with the practice codes drawn as lettering
+// instead of a photo (there is no picture for paperwork)
+const PracticesCard = ({ locale }: { locale: string }) => {
+  const tPractices = useTranslations('practices');
+  const tSheet = useTranslations('landing.sheet');
+  const tOverview = useTranslations('landing.overview');
+
+  return (
+    <LocalizedLink
+      href={`/${PRACTICES_SLUG}`}
+      className="group flex flex-col bg-ink"
+    >
+      <div className="relative flex aspect-[4/3] flex-col justify-center gap-1 overflow-hidden bg-bone/[0.03] px-8">
+        {practices.map((item, index) => (
+          <span
+            key={item.key}
+            className="font-display text-3xl font-semibold leading-none tracking-[-0.03em] text-transparent transition-transform duration-700 ease-out group-hover:translate-x-2 md:text-4xl"
+            style={{
+              WebkitTextStroke: '1px rgba(238,233,224,0.45)',
+              transitionDelay: `${index * 40}ms`,
+            }}
+          >
+            {item.code}
+          </span>
+        ))}
+      </div>
+      <div className="flex flex-1 flex-col justify-between gap-8 p-6 md:p-8">
+        <div>
+          <p className="mb-3 flex items-center gap-3 font-display text-xs uppercase tracking-[0.25em] text-bone/55">
+            <span className="inline-block size-2 rounded-full bg-bone/40" />
+            {tSheet('short')} S.02 · {tPractices('eyebrow')}
+          </p>
+          <h3 className="font-display text-3xl font-semibold tracking-[-0.03em]">
+            {tPractices('eyebrow')}
+          </h3>
+          <p className="mt-3 leading-relaxed text-bone/60">
+            {tPractices('description')}
+          </p>
+        </div>
+        <div className="flex items-end justify-between border-t border-bone/15 pt-5">
+          <p>
+            <span className="block text-[10px] uppercase tracking-[0.25em] text-bone/50">
+              {tOverview('from')}
+            </span>
+            <span className="font-display text-2xl font-semibold tracking-tight">
+              {formatPrice(lowestPracticePrice, locale)}
+            </span>
+          </p>
+          <ArrowUpRight
+            className="size-6 text-bone/50 transition-all group-hover:rotate-45 group-hover:text-bone"
+            aria-hidden
+          />
+        </div>
+      </div>
+    </LocalizedLink>
+  );
+};
 
 const ServicesPage = () => {
   const t = useTranslations('servicesPage');
@@ -58,65 +118,68 @@ const ServicesPage = () => {
           <SectionHeader
             index="S.01"
             title={tOverview('title')}
-            description={tOverview('eyebrow')}
+            description={t('linesDescription')}
           />
-          <SheetGrid className="md:grid-cols-3">
-            {commercialLines.map((line) => {
+          <SheetGrid className="md:grid-cols-2 xl:grid-cols-4">
+            {commercialLines.map((line, index) => {
               const tier = lowestTier(line);
               return (
-                <LocalizedLink
-                  key={line.key}
-                  href={`/${line.slug}`}
-                  className="group flex flex-col bg-ink"
-                >
-                  <div className="relative aspect-[4/3] overflow-hidden">
-                    <Image
-                      src={line.cover}
-                      alt={tLines(`${line.key}.title`)}
-                      fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col justify-between gap-8 p-6 md:p-8">
-                    <div>
-                      <p className="mb-3 flex items-center gap-3 font-display text-xs uppercase tracking-[0.25em] text-bone/55">
-                        <span
-                          className={`inline-block size-2 rounded-full ${line.accentBg}`}
-                        />
-                        {tSheet('short')} {line.number} ·{' '}
-                        {tLines(`${line.key}.label`)}
-                      </p>
-                      <h3 className="font-display text-3xl font-semibold tracking-[-0.03em]">
-                        {tLines(`${line.key}.title`)}
-                      </h3>
-                      <p className="mt-3 leading-relaxed text-bone/60">
-                        {tLines(`${line.key}.summary`)}
-                      </p>
-                    </div>
-                    <div className="flex items-end justify-between border-t border-bone/15 pt-5">
-                      <p>
-                        <span className="block text-[10px] uppercase tracking-[0.25em] text-bone/50">
-                          {tOverview('from')}
-                        </span>
-                        <span className="font-display text-2xl font-semibold tracking-tight">
-                          {tier
-                            ? formatPrice(tier.price!, locale)
-                            : tOverview('onRequest')}
-                          {tier?.unit === 'sqm' && (
-                            <span className="text-base font-normal text-bone/50">
-                              {tShowcase('sqm')}
-                            </span>
-                          )}
-                        </span>
-                      </p>
-                      <ArrowUpRight
-                        className="size-6 text-bone/50 transition-all group-hover:rotate-45 group-hover:text-bone"
-                        aria-hidden
+                <React.Fragment key={line.key}>
+                  <LocalizedLink
+                    href={`/${line.slug}`}
+                    className="group flex flex-col bg-ink"
+                  >
+                    <div className="relative aspect-[4/3] overflow-hidden">
+                      <Image
+                        src={line.cover}
+                        alt={tLines(`${line.key}.title`)}
+                        fill
+                        sizes="(min-width: 768px) 33vw, 100vw"
+                        className="object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-105"
                       />
                     </div>
-                  </div>
-                </LocalizedLink>
+                    <div className="flex flex-1 flex-col justify-between gap-8 p-6 md:p-8">
+                      <div>
+                        <p className="mb-3 flex items-center gap-3 font-display text-xs uppercase tracking-[0.25em] text-bone/55">
+                          <span
+                            className={`inline-block size-2 rounded-full ${line.accentBg}`}
+                          />
+                          {tSheet('short')} {line.number} ·{' '}
+                          {tLines(`${line.key}.label`)}
+                        </p>
+                        <h3 className="font-display text-3xl font-semibold tracking-[-0.03em]">
+                          {tLines(`${line.key}.title`)}
+                        </h3>
+                        <p className="mt-3 leading-relaxed text-bone/60">
+                          {tLines(`${line.key}.summary`)}
+                        </p>
+                      </div>
+                      <div className="flex items-end justify-between border-t border-bone/15 pt-5">
+                        <p>
+                          <span className="block text-[10px] uppercase tracking-[0.25em] text-bone/50">
+                            {tOverview('from')}
+                          </span>
+                          <span className="font-display text-2xl font-semibold tracking-tight">
+                            {tier
+                              ? formatPrice(tier.price!, locale)
+                              : tOverview('onRequest')}
+                            {tier?.unit === 'sqm' && (
+                              <span className="text-base font-normal text-bone/50">
+                                {tShowcase('sqm')}
+                              </span>
+                            )}
+                          </span>
+                        </p>
+                        <ArrowUpRight
+                          className="size-6 text-bone/50 transition-all group-hover:rotate-45 group-hover:text-bone"
+                          aria-hidden
+                        />
+                      </div>
+                    </div>
+                  </LocalizedLink>
+                  {/* Practices sit second, right after the first line */}
+                  {index === 0 && <PracticesCard locale={locale} />}
+                </React.Fragment>
               );
             })}
           </SheetGrid>
